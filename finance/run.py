@@ -29,16 +29,16 @@ def parse_args():
                              "'eval_only' for testing only with provided playbook")
     
     # Model configuration
-    parser.add_argument("--api_provider", type=str, default="sambanova",
-                        choices=["sambanova", "together", "openai"], help="API provider")
+    parser.add_argument("--api_provider", type=str, default="nvidia",
+                        choices=["sambanova", "together", "openai", "nvidia"], help="API provider")
     parser.add_argument("--generator_model", type=str, 
-                        default="DeepSeek-V3.1",
+                        default="nvidia/llama-3.1-nemotron-nano-8b-v1",
                         help="Model for generator")
     parser.add_argument("--reflector_model", type=str,
-                        default="DeepSeek-V3.1",
+                        default="deepseek-ai/deepseek-v3.1",
                         help="Model for reflector")
     parser.add_argument("--curator_model", type=str,
-                        default="DeepSeek-V3.1",
+                        default="deepseek-ai/deepseek-v3.1",
                         help="Model for curator")
     
     # Training configuration
@@ -48,15 +48,15 @@ def parse_args():
                         help="Max reflection rounds for incorrect answers")
     parser.add_argument("--curator_frequency", type=int, default=1,
                         help="Run curator every N steps")
-    parser.add_argument("--eval_steps", type=int, default=100,
+    parser.add_argument("--eval_steps", type=int, default=50,
                         help="Evaluate every N steps")
-    parser.add_argument("--online_eval_frequency", type=int, default=15,
+    parser.add_argument("--online_eval_frequency", type=int, default=50,
                         help="Update playbook every N samples for evaluation in online mode")
-    parser.add_argument("--save_steps", type=int, default=50,
+    parser.add_argument("--save_steps", type=int, default=5,
                         help="Save intermediate playbooks every N steps")
     
     # System configuration
-    parser.add_argument("--max_tokens", type=int, default=4096,
+    parser.add_argument("--max_tokens", type=int, default=16000,
                         help="Max tokens for LLM responses")
     parser.add_argument("--playbook_token_budget", type=int, default=80000,
                         help="Total token budget for playbook")

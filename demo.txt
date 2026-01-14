@@ -1,0 +1,3 @@
+python -m finance.run --api_provider "nvidia" --generator_model "nvidia/llama-3.1-nemotron-nano-8b-v1" --reflector_model "deepseek-ai/deepseek-v3.1" --task_name finer --mode offline --save_path results --num_epochs 1
+
+python -m finance.run --api_provider "nvidia"  --generator_model "deepseek-ai/deepseek-v3.2"  --reflector_model "deepseek-ai/deepseek-v3.1" --curator_model "deepseek-ai/deepseek-v3.1" --task_name finer --mode offline --save_path results    --save_path results --num_epochs 1 

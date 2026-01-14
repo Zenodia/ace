@@ -31,14 +31,20 @@ def initialize_clients(api_provider):
         api_key = os.getenv('OPENAI_API_KEY', '')
         if not api_key:
             raise ValueError("OpenAI api key not found in environment variables")
+    elif api_provider == "nvidia":
+        # Use NVIDIA API
+        base_url = "https://integrate.api.nvidia.com/v1"
+        api_key = os.getenv('NVIDIA_API_KEY', '')
+        if not api_key:
+            raise ValueError("NVIDIA api key not found in environment variables")
     else:
-        raise ValueError((f"Invalid api_provider name: {api_provider}. Must be 'sambanova', 'together', or 'openai'"))
+        raise ValueError((f"Invalid api_provider name: {api_provider}. Must be 'sambanova', 'together', 'openai', or 'nvidia'"))
         
     generator_client = openai.OpenAI(api_key=api_key, base_url=base_url)
     reflector_client = openai.OpenAI(api_key=api_key, base_url=base_url)
     curator_client = openai.OpenAI(api_key=api_key, base_url=base_url)
     
-    print("Using Together API for all models")
+    print(f"Using {api_provider} API for all models")
     return generator_client, reflector_client, curator_client
 
 def get_section_slug(section_name):
