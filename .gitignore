@@ -7,3 +7,4 @@ results/
 __pycache__/
 .ipynb_checkpoints/
 finance/data/*.jsonl
+.venv/
